@@ -54,7 +54,7 @@ def find_requirements(
             requirements_map[json_path] = []
         requirements_map[json_path].append(requirement)
 
-    root_requirements = requirements_map.get(json_path)
+    # root_requirements = requirements_map.get(json_path)
     for field, field_info in model_class.model_fields.items():
         # extra = field_info.json_schema_extra or {}
         alias = field_info.validation_alias or field

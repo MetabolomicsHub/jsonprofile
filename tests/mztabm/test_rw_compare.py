@@ -228,6 +228,11 @@ def test_mztab_roundtrip(source_path):
                     f"{line[0]} {line[1]} mismatched column {cell}: {val1} != {val2}"
                 )
     if inconsistencies:
-        raise AssertionError("Inconsistencies found:\n" + "\n".join(inconsistencies))
+        raise AssertionError(
+            "Inconsistencies found in "
+            + str(source_path)
+            + ":\n"
+            + "\n".join(inconsistencies)
+        )
 
     assert len(source_content) == len(target_content), "Line count mismatch"
