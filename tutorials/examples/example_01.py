@@ -2,19 +2,29 @@
 # Loading imports
 import json
 import logging
+import sys
 from pathlib import Path
 
 import mztab_m_io as mztabm
-from mztab_m_io.profile import (
-    FULL_PROFILE_PATH,
-    METABOLIGHTS_PROFILE_PATH,
-)
-from scripts import utils
+from mztab_m_io.profile import DEFAULT_PROFILE_PATH, MTD_SMF_PROFILE_PATH
 
 # creating a logger
 logger = logging.getLogger(__name__)
 
-utils.setup_basic_logging_config(logging.INFO)
+
+def setup_basic_logging_config(level: int = logging.INFO):
+    logging.basicConfig(
+        level=level,
+        format="[%(asctime)s] %(levelname)s "
+        "[%(name)s.%(funcName)s:%(lineno)d] %(message)s",
+        datefmt="%d/%b/%Y %H:%M:%S",
+        stream=sys.stdout,
+    )
+    logging.getLogger("httpx2").setLevel(logging.ERROR)
+    logging.getLogger("httpcore2").setLevel(logging.ERROR)
+
+
+setup_basic_logging_config(logging.INFO)
 
 # %% Load mztab file
 # You can load a MzTab-M file.
@@ -42,7 +52,7 @@ logger.info("mzTab-M Id: %s", result.mztabm.metadata.mztab_id)
 
 file_path = "tests/data/example/example.mztab"
 result: mztabm.MzTabMLoadResult = mztabm.read(
-    file_path, mztabm_profile_file_path=FULL_PROFILE_PATH
+    file_path, mztabm_profile_file_path=MTD_SMF_PROFILE_PATH
 )
 for message in result.messages:
     logger.info(
@@ -64,7 +74,7 @@ logger.info("mzTab-M Id: %s", result.mztabm.metadata.mztab_id)
 
 file_path = "tests/data/example/example.mztab"
 result: mztabm.MzTabMLoadResult = mztabm.read(
-    file_path, mztabm_profile_file_path=METABOLIGHTS_PROFILE_PATH
+    file_path, mztabm_profile_file_path=DEFAULT_PROFILE_PATH
 )
 for message in result.messages:
     logger.info(

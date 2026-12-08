@@ -12,12 +12,13 @@ from mztab_m_io.profile import (
     MTD_SMF_PROFILE_PATH,
     MTD_SML_PROFILE_PATH,
 )
-from scripts import utils
+
+from .example_01 import setup_basic_logging_config
 
 # creating a logger
 logger = logging.getLogger(__name__)
 
-utils.setup_basic_logging_config(logging.INFO)
+setup_basic_logging_config(logging.INFO)
 
 # %% create loader with different profiles
 
